@@ -14,7 +14,7 @@ services:
     networks:
       - red_taller_software
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcorte_root_2024"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcorte_root_2024" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -39,6 +39,8 @@ services:
     build:
       context: ./Frontend_C.O.R.T.E
       dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=http://corte-cuellonegro.146.83.216.166.nip.io
     container_name: grupo2_frontend
     restart: unless-stopped
     environment:
