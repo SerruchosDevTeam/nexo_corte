@@ -1,20 +1,20 @@
 services:
   corte-db:
     image: mysql:8.0
-    container_name: corte_db_nexo
+    container_name: grupo2_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-corte_root_2024}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-corte_db}
-      MYSQL_USER: ${MYSQL_USER:-corte_user}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-corte_pass_2024}
-    ports:
-      - "3306:3306"
+      MYSQL_ROOT_PASSWORD: corte_root_2024
+      MYSQL_DATABASE: corte_db
+      MYSQL_USER: corte_user
+      MYSQL_PASSWORD: corte_pass_2024
     volumes:
       - corte_db_data:/var/lib/mysql
       - ./Base de datos/init:/docker-entrypoint-initdb.d
+    networks:
+      - red_taller_software
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-corte_root_2024}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcorte_root_2024"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -23,14 +23,14 @@ services:
     build:
       context: ./C.O.R.T.E.-backend
       dockerfile: Dockerfile
-    container_name: corte_backend_nexo
+    container_name: grupo2_backend
     restart: unless-stopped
-    ports:
-      - "3001:3001"
     environment:
-      - PORT=3001
-      - DATABASE_URL=mysql://${MYSQL_USER:-corte_user}:${MYSQL_PASSWORD:-corte_pass_2024}@corte-db:3306/${MYSQL_DATABASE:-corte_db}
-      - FRONTEND_URL=http://localhost:3000
+      - PORT=4002
+      - FRONTEND_URL=http://corte-cuellonegro.146.83.216.166.nip.io
+      - DATABASE_URL=mysql://corte_user:corte_pass_2024@grupo2_db:3306/corte_db
+    networks:
+      - red_taller_software
     depends_on:
       corte-db:
         condition: service_healthy
@@ -39,15 +39,20 @@ services:
     build:
       context: ./Frontend_C.O.R.T.E
       dockerfile: Dockerfile
-    container_name: corte_frontend_nexo
+    container_name: grupo2_frontend
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:3001/api
+      - PORT=3002
+      - NEXT_PUBLIC_API_URL=http://corte-cuellonegro.146.83.216.166.nip.io
+    networks:
+      - red_taller_software
     depends_on:
       - corte-backend
 
 volumes:
   corte_db_data:
-    name: corte_db_data_nexo
+    name: grupo2_db_data
+
+networks:
+  red_taller_software:
+    external: true
