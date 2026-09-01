@@ -1,2 +1,7 @@
 .env
 .DS_Store
+
+# Ignorar los repositorios clonados para evitar submódulos accidentales
+C.O.R.TE-Documentacion/
+C.O.R.T.E.-backend/
+Frontend_C.O.R.T.E/
