@@ -1,21 +1,20 @@
-version: '3.8'
-
 services:
   corte-db:
     image: mysql:8.0
     container_name: corte_db_nexo
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-corte_root_2024}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-corte_db}
+      MYSQL_USER: ${MYSQL_USER:-corte_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-corte_pass_2024}
     ports:
       - "3306:3306"
     volumes:
       - corte_db_data:/var/lib/mysql
+      - ./Base de datos/init:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-corte_root_2024}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -27,10 +26,11 @@ services:
     container_name: corte_backend_nexo
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "3001:3001"
     environment:
-      - DATABASE_URL=${DATABASE_URL}
-      - PORT=8080
+      - PORT=3001
+      - DATABASE_URL=mysql://${MYSQL_USER:-corte_user}:${MYSQL_PASSWORD:-corte_pass_2024}@corte-db:3306/${MYSQL_DATABASE:-corte_db}
+      - FRONTEND_URL=http://localhost:3000
     depends_on:
       corte-db:
         condition: service_healthy
@@ -44,7 +44,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8080
+      - NEXT_PUBLIC_API_URL=http://localhost:3001/api
     depends_on:
       - corte-backend
 

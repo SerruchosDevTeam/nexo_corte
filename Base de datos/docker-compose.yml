@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: corte_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: corte_root_2024
+      MYSQL_DATABASE: corte_db
+      MYSQL_USER: corte_user
+      MYSQL_PASSWORD: corte_pass_2024
+    ports:
+      - "3306:3306"
+    volumes:
+      - corte_mysql_data:/var/lib/mysql
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcorte_root_2024"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  corte_mysql_data:
+    name: corte_mysql_data
