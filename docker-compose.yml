@@ -1,7 +1,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # docker-compose.yml — DESPLIEGUE DE PRODUCCIÓN (servidor del taller INFO282)
 #
-# Prerequisito (una sola vez en el servidor):
+# La red red_taller_software ya existe en el servidor del taller (Caddy corre en
+# ella). Solo si alguna vez no existe (pruebas locales, otro servidor), créala con:
 #   docker network create red_taller_software
 #
 # Uso:

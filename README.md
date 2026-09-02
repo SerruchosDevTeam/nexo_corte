@@ -24,13 +24,12 @@ Para ejecutarlo, simplemente abre la terminal en esta carpeta y corre:
 El `docker-compose.yml` de esta carpeta es **solo para producción** en el servidor del curso (Caddy enruta el tráfico a los contenedores por su nombre dentro de la red compartida, sin publicar puertos al host).
 
 ```bash
-# Prerequisito, una sola vez en el servidor:
-docker network create red_taller_software
-
 # Despliegue:
 cp .env.example .env   # ajustar valores si es necesario
 docker compose up -d --build
 ```
+
+> **Nota:** la red `red_taller_software` ya existe en el servidor del taller (Caddy corre en ella). Solo si alguna vez no existe (pruebas locales, otro servidor), créala con `docker network create red_taller_software`.
 
 ## Desarrollo local
 
