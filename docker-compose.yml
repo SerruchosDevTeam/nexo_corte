@@ -1,23 +1,42 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# docker-compose.yml — DESPLIEGUE DE PRODUCCIÓN (servidor del taller INFO282)
+#
+# Prerequisito (una sola vez en el servidor):
+#   docker network create red_taller_software
+#
+# Uso:
+#   cp .env.example .env        # ajustar valores si es necesario
+#   docker compose up -d --build
+#
+# Notas:
+# - NO publicar puertos (ports:): Caddy (reverse proxy del servidor) enruta el
+#   tráfico a estos contenedores por su container_name dentro de la red externa.
+# - Los container_name grupo2_* son obligatorios: Caddy los usa para enrutar y
+#   evitan colisiones con los contenedores de otros grupos en la red compartida.
+# - Para desarrollo local, usa los compose de "Base de datos/" o
+#   "C.O.R.T.E.-backend/" (ver README.md).
+# ─────────────────────────────────────────────────────────────────────────────
 services:
   corte-db:
     image: mysql:8.0
     container_name: grupo2_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: corte_root_2024
-      MYSQL_DATABASE: corte_db
-      MYSQL_USER: corte_user
-      MYSQL_PASSWORD: corte_pass_2024
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - corte_db_data:/var/lib/mysql
       - ./Base de datos/init:/docker-entrypoint-initdb.d
     networks:
       - red_taller_software
     healthcheck:
-      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcorte_root_2024" ]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}" ]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s  # MySQL tarda en el primer arranque (init del volumen)
 
   backend:
     build:
@@ -26,30 +45,31 @@ services:
     container_name: grupo2_backend
     restart: unless-stopped
     environment:
-      - PORT=4002
-      - FRONTEND_URL=http://corte-cuellonegro.146.83.216.166.nip.io
-      - DATABASE_URL=mysql://corte_user:corte_pass_2024@grupo2_db:3306/corte_db
+      - PORT=${PORT_BACKEND}
+      - FRONTEND_URL=${DOMAIN}
+      - DATABASE_URL=mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@corte-db:3306/${MYSQL_DATABASE}
     networks:
       - red_taller_software
     depends_on:
       corte-db:
         condition: service_healthy
 
-  corte-frontend:
+  frontend:
     build:
       context: ./Frontend_C.O.R.T.E
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=http://corte-cuellonegro.146.83.216.166.nip.io
+        # NEXT_PUBLIC_* se embebe en tiempo de BUILD (Next.js standalone);
+        # cambiarla requiere rebuild: docker compose up -d --build frontend
+        NEXT_PUBLIC_API_URL: ${DOMAIN}
     container_name: grupo2_frontend
     restart: unless-stopped
     environment:
-      - PORT=3002
-      - NEXT_PUBLIC_API_URL=http://corte-cuellonegro.146.83.216.166.nip.io
+      - PORT=${PORT_FRONTEND}
     networks:
       - red_taller_software
     depends_on:
-      - corte-backend
+      - backend
 
 volumes:
   corte_db_data:
