@@ -93,8 +93,11 @@ cd C.O.R.T.E.-backend
 npm install
 cp .env.example .env     # solo la primera vez
 npm run db:push          # crea/sincroniza las tablas según prisma/schema.prisma
+
 npm run db:seed          # puebla la BD con los 23 pallets de prueba
 npm run dev
+
+npx prisma studio        # Para revisar si se crearon
 ```
 
 **Qué acaba de pasar:**
@@ -178,6 +181,41 @@ npm run db:push && npm run db:seed
 | Frontend pega contra producción | `.env.local` no existe | Crearlo: Next prioriza `.env.local` sobre `.env.production` |
 | Puerto 3306/3001/3000 ocupado | Otro proceso usando el puerto | Detener el proceso o cambiar el puerto en el `.env` correspondiente |
 | Los scripts de `init/` no corrieron | El volumen ya existía (MySQL solo los corre con volumen vacío) | Resetear la BD: `docker compose down -v && docker compose up -d` |
+
+---
+
+## ¿Y si quiero el backend en Docker?
+
+El flujo oficial de desarrollo es el híbrido (pasos 1-3: backend **nativo** con hot-reload).
+Pero el `docker-compose.yml` de `C.O.R.T.E.-backend/` también incluye el servicio
+`backend` containerizado, que sirve para dos casos puntuales:
+
+**Caso 1 — Probar el build de producción localmente.** Verifica que el Dockerfile
+compila y arranca exactamente igual que en el servidor del taller, sin levantar el
+stack completo del nexo (que no publica puertos). Es tu "prueba de despliegue en
+miniatura":
+
+```bash
+cd C.O.R.T.E.-backend
+docker compose up -d --build
+curl http://localhost:3001/health   # {"status":"ok",...}
+```
+
+**Caso 2 — Desarrollar sin Node.js instalado.** Si solo trabajas en el frontend y
+necesitas la API corriendo, todo (Node, npm, Prisma) queda dentro del contenedor:
+mismo comando de arriba, y la API queda en `http://localhost:3001`.
+
+**Importante:** en este modo **no hay hot-reload** — cada cambio en el código del
+backend requiere `docker compose up -d --build` de nuevo. Por eso no es el flujo
+recomendado para programar features.
+
+Para volver al flujo normal:
+
+```bash
+cd C.O.R.T.E.-backend
+docker compose down     # detiene el backend containerizado (la BD puede quedar arriba)
+npm run dev             # backend nativo con hot-reload
+```
 
 ---
 
