@@ -48,7 +48,7 @@ jobs:
       - name: 🏗️ Construir y empujar imagen de Backend
         uses: docker/build-push-action@v5
         with:
-          context: ./C.O.R.T.E.-backend
+          context: ./backend_corte
           push: true
           tags: ${{ env.BACKEND_IMAGE }}:latest
           cache-from: type=gha
@@ -57,7 +57,7 @@ jobs:
       - name: 🏗️ Construir y empujar imagen de Frontend (Next.js)
         uses: docker/build-push-action@v5
         with:
-          context: ./Frontend_C.O.R.T.E
+          context: ./frontend_corte
           push: true
           tags: ${{ env.FRONTEND_IMAGE }}:latest
           build-args: |
