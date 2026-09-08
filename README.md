@@ -6,9 +6,9 @@ Esta carpeta actúa como un directorio central (nexo) para todos los repositorio
 
 Los siguientes repositorios han sido clonados en este directorio:
 
-1. **[C.O.R.TE-Documentacion](./C.O.R.TE-Documentacion)**: Repositorio de documentación.
-2. **[C.O.R.T.E.-backend](./C.O.R.T.E.-backend)**: Backend del proyecto.
-3. **[Frontend_C.O.R.T.E](./Frontend_C.O.R.T.E)**: Frontend del proyecto.
+1. **[documentacion_corte](./documentacion_corte)**: Repositorio de documentación.
+2. **[backend_corte](./backend_corte)**: Backend del proyecto.
+3. **[frontend_corte](./frontend_corte)**: Frontend del proyecto.
 
 ## Scripts Útiles
 

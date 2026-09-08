@@ -86,10 +86,10 @@ docker ps --filter name=corte_mysql   # debe decir (healthy)
 
 ## Paso 2 — Backend (nativo, hot-reload)
 
-Desde la carpeta `C.O.R.T.E.-backend/`:
+Desde la carpeta `backend_corte/`:
 
 ```bash
-cd C.O.R.T.E.-backend
+cd backend_corte
 npm install
 cp .env.example .env     # solo la primera vez
 npm run db:push          # crea/sincroniza las tablas según prisma/schema.prisma
@@ -118,10 +118,10 @@ curl http://localhost:3001/api/pallets   # lista de pallets de prueba
 
 ## Paso 3 — Frontend (nativo, hot-reload)
 
-Desde la carpeta `Frontend_C.O.R.T.E/`:
+Desde la carpeta `frontend_corte/`:
 
 ```bash
-cd Frontend_C.O.R.T.E
+cd frontend_corte
 pnpm install
 pnpm dev
 ```
@@ -156,7 +156,7 @@ cd "Base de datos" && docker compose up -d
 # Ver logs de MySQL
 docker logs corte_mysql
 
-# Explorar la BD con interfaz visual (desde C.O.R.T.E.-backend)
+# Explorar la BD con interfaz visual (desde backend_corte)
 npm run db:studio        # Prisma Studio en http://localhost:5555
 
 # Re-sincronizar tablas tras cambiar prisma/schema.prisma
@@ -164,7 +164,7 @@ npm run db:push
 
 # Resetear la BD desde cero (BORRA todos los datos y vuelve a correr init/)
 cd "Base de datos" && docker compose down -v && docker compose up -d
-# luego, desde C.O.R.T.E.-backend:
+# luego, desde backend_corte:
 npm run db:push && npm run db:seed
 ```
 
@@ -187,7 +187,7 @@ npm run db:push && npm run db:seed
 ## ¿Y si quiero el backend en Docker?
 
 El flujo oficial de desarrollo es el híbrido (pasos 1-3: backend **nativo** con hot-reload).
-Pero el `docker-compose.yml` de `C.O.R.T.E.-backend/` también incluye el servicio
+Pero el `docker-compose.yml` de `backend_corte/` también incluye el servicio
 `backend` containerizado, que sirve para dos casos puntuales:
 
 **Caso 1 — Probar el build de producción localmente.** Verifica que el Dockerfile
@@ -196,7 +196,7 @@ stack completo del nexo (que no publica puertos). Es tu "prueba de despliegue en
 miniatura":
 
 ```bash
-cd C.O.R.T.E.-backend
+cd backend_corte
 docker compose up -d --build
 curl http://localhost:3001/health   # {"status":"ok",...}
 ```
@@ -212,7 +212,7 @@ recomendado para programar features.
 Para volver al flujo normal:
 
 ```bash
-cd C.O.R.T.E.-backend
+cd backend_corte
 docker compose down     # detiene el backend containerizado (la BD puede quedar arriba)
 npm run dev             # backend nativo con hot-reload
 ```

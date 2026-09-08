@@ -15,7 +15,7 @@
 # - Los container_name grupo2_* son obligatorios: Caddy los usa para enrutar y
 #   evitan colisiones con los contenedores de otros grupos en la red compartida.
 # - Para desarrollo local, usa los compose de "Base de datos/" o
-#   "C.O.R.T.E.-backend/" (ver README.md).
+#   "backend_corte/" (ver README.md).
 # ─────────────────────────────────────────────────────────────────────────────
 services:
   corte-db:
@@ -41,7 +41,7 @@ services:
 
   backend:
     build:
-      context: ./C.O.R.T.E.-backend
+      context: ./backend_corte
       dockerfile: Dockerfile
     container_name: grupo2_backend
     restart: unless-stopped
@@ -57,7 +57,7 @@ services:
 
   frontend:
     build:
-      context: ./Frontend_C.O.R.T.E
+      context: ./frontend_corte
       dockerfile: Dockerfile
       args:
         # NEXT_PUBLIC_* se embebe en tiempo de BUILD (Next.js standalone);

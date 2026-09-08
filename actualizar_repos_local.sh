@@ -3,13 +3,13 @@
 echo "Sincronizando repositorios de C.O.R.T.E (Local - HTTPS)..."
 
 REPOS=(
-    "https://github.com/SerruchosDevTeam/C.O.R.TE-Documentacion.git"
-    "https://github.com/SerruchosDevTeam/C.O.R.T.E.-backend.git"
-    "https://github.com/SerruchosDevTeam/Frontend_C.O.R.T.E.git"
+    "https://github.com/SerruchosDevTeam/documentacion_corte.git"
+    "https://github.com/SerruchosDevTeam/backend_corte.git"
+    "https://github.com/SerruchosDevTeam/frontend_corte.git"
 )
 
 for REPO in "${REPOS[@]}"; do
-    # Extraer el nombre de la carpeta de la URL (ej. "C.O.R.T.E.-backend")
+    # Extraer el nombre de la carpeta de la URL (ej. "backend_corte")
     FOLDER=$(basename "$REPO" .git)
 
     if [ -d "$FOLDER/.git" ]; then

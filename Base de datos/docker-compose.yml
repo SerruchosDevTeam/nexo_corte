@@ -5,7 +5,7 @@
 #   docker compose up -d
 #
 # El contenedor y volumen (corte_mysql / corte_mysql_data) se comparten a
-# propósito con el compose de desarrollo del backend (C.O.R.T.E.-backend/):
+# propósito con el compose de desarrollo del backend (backend_corte/):
 # sin importar desde cuál de los dos levantes la BD, son los mismos datos.
 services:
   mysql:

@@ -27,13 +27,13 @@ echo "Sincronizando repositorios de C.O.R.T.E..."
 #   IdentitiesOnly yes
 
 REPOS=(
-    "git@github.com-docs:SerruchosDevTeam/C.O.R.TE-Documentacion.git"
-    "git@github.com-backend:SerruchosDevTeam/C.O.R.T.E.-backend.git"
-    "git@github.com-frontend:SerruchosDevTeam/Frontend_C.O.R.T.E.git"
+    "git@github.com-docs:SerruchosDevTeam/documentacion_corte.git"
+    "git@github.com-backend:SerruchosDevTeam/backend_corte.git"
+    "git@github.com-frontend:SerruchosDevTeam/frontend_corte.git"
 )
 
 for REPO in "${REPOS[@]}"; do
-    # Extraer el nombre de la carpeta de la URL (ej. "C.O.R.T.E.-backend")
+    # Extraer el nombre de la carpeta de la URL (ej. "backend_corte")
     FOLDER=$(basename "$REPO" .git)
 
     if [ -d "$FOLDER/.git" ]; then
