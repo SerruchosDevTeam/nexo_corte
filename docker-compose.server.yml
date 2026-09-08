@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# docker-compose.server.yml — DESPLIEGUE EN SERVIDOR (Usa imágenes de GHCR)
+#
+# Este archivo es el que deploy.sh sube al servidor renombrado como docker-compose.yml.
+# Descarga las imágenes ya construidas desde GitHub Container Registry.
+# ─────────────────────────────────────────────────────────────────────────────
+version: "3.8"
+
+services:
+  corte-db:
+    image: mysql:8.0
+    container_name: grupo2_db
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - corte_db_data:/var/lib/mysql
+    networks:
+      - red_taller_software
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    image: ghcr.io/serruchosdevteam/corte-backend:latest
+    container_name: grupo2_backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - PORT=${PORT_BACKEND}
+      - FRONTEND_URL=${DOMAIN}
+      - DATABASE_URL=mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@corte-db:3306/${MYSQL_DATABASE}
+    networks:
+      - red_taller_software
+    depends_on:
+      corte-db:
+        condition: service_healthy
+
+  frontend:
+    image: ghcr.io/serruchosdevteam/corte-frontend:latest
+    container_name: grupo2_frontend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - PORT=${PORT_FRONTEND}
+      # Nota: En Next.js, las variables NEXT_PUBLIC_* se embeben en tiempo de BUILD.
+      # Para GHCR, Github Actions deberá inyectar NEXT_PUBLIC_API_URL en el build.
+    networks:
+      - red_taller_software
+    depends_on:
+      - backend
+
+volumes:
+  corte_db_data:
+    name: grupo2_db_data
+
+networks:
+  red_taller_software:
+    external: true
