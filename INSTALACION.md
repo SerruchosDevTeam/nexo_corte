@@ -111,7 +111,6 @@ Verificar:
 
 ```bash
 curl http://localhost:3001/health        # {"status":"ok",...}
-curl http://localhost:3001/api/pallets   # lista de pallets de prueba
 ```
 
 ---
