@@ -11,7 +11,7 @@ env:
   BACKEND_IMAGE: ghcr.io/serruchosdevteam/corte-backend
   FRONTEND_IMAGE: ghcr.io/serruchosdevteam/corte-frontend
   # Dominio inyectado en Next.js durante el build
-  NEXT_PUBLIC_API_URL: http://grupo2.146.83.216.166.nip.io
+  NEXT_PUBLIC_API_URL: http://corte-cuellonegro.inf.uach.cl
 
 jobs:
   build-and-push:
