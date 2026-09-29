@@ -10,8 +10,9 @@ env:
   REGISTRY: ghcr.io
   BACKEND_IMAGE: ghcr.io/serruchosdevteam/corte-backend
   FRONTEND_IMAGE: ghcr.io/serruchosdevteam/corte-frontend
-  # Dominio inyectado en Next.js durante el build
-  NEXT_PUBLIC_API_URL: http://corte-cuellonegro.inf.uach.cl
+  # URL pública de la API (Caddy enruta /api/* al backend). Debe ser HTTPS e incluir /api:
+  # el navegador bloquea (Mixed Content) llamadas http:// desde una página https://
+  NEXT_PUBLIC_API_URL: https://corte-cuellonegro.inf.uach.cl/api
 
 jobs:
   build-and-push:

@@ -25,4 +25,4 @@ ssh "$SERVER" "cd '$REMOTE_DIR' && docker-compose pull && docker-compose up -d"
 echo "==> Estado:"
 ssh "$SERVER" "cd '$REMOTE_DIR' && docker-compose ps"
 
-echo "==> Listo -> http://grupo2.146.83.216.166.nip.io"
+echo "==> Listo -> https://corte-cuellonegro.inf.uach.cl"

@@ -62,7 +62,7 @@ services:
       args:
         # NEXT_PUBLIC_* se embebe en tiempo de BUILD (Next.js standalone);
         # cambiarla requiere rebuild: docker compose up -d --build frontend
-        NEXT_PUBLIC_API_URL: ${DOMAIN}
+        NEXT_PUBLIC_API_URL: ${DOMAIN}/api
     container_name: grupo2_frontend
     restart: unless-stopped
     environment:
