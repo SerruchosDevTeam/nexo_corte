@@ -13,3 +13,6 @@ GEMINI.md
 
 # Contexto para Claude (local)
 CONTEXTO.md
+
+# Configuración local de Claude Code
+.claude/
